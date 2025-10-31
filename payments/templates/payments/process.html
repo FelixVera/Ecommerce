@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Payment simulation</h2>
+<p>Total to pay: ${{ order.get_total_cost }}</p>
+<form method="post">
+    {% csrf_token %}
+<button type="submit" class="btn btn-success mt-3">
+    <i class="fa-solid fa-money-check-dollar"></i> Confirm simulated payment
+</button>
+</form>
+{% endblock content %}

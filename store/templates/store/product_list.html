@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Available products</h1>
+
+<div style="clear: both; margin-top: 65px;">
+    <table class = "table table-striped table-condensed table-small table-hover">
+    <tr>
+        <th width="20%"> Product</th>
+        <th width="20%"> Price     </th>
+        <th width="20%"> Description      </th>
+        <th width="20%"> Buy      </th>
+
+    {% for product in products %}
+        <tr>
+            <td align="left">{{ product.name }}</td>
+            <td align="left">{{ product.price }}</td>
+            <td align="left">{{ product.description }}</td>
+            <td align="left">
+                <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-success">Add to cart</a>
+            </td>
+    {% endfor %}
+    </table>
+</div>
+
+
+{% endblock content %}
